@@ -44,6 +44,7 @@ while true do
 
   -- Harvest the fully grown wheat
   turtle.digDown()
+  turtle.suckDown() -- Hoe turtles: Quark Simple Harvest drops into the world (hoe dig = right-click), so pick it up.
 
   -- Find wheat seeds in the inventory and plant them
   for i = 1, 16 do
