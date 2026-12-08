@@ -42,6 +42,7 @@ while true do
     -- Carrots are mature when their 'age' block state is 7.
     if success and data.name == "minecraft:carrots" and data.state and data.state.age == 7 then
         turtle.digDown()   -- Harvest the mature carrot.
+        turtle.suckDown()  -- Quark Simple Harvest drops into the world (hoe dig = right-click), so pick it up.
         turtle.placeDown() -- Plant a new one from the selected slot (1).
     end
 
