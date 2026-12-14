@@ -23,13 +23,11 @@ while true do
 
     for i = 1, 32 do -- Try to feed 32 wheat to cows
         turtle.place()
-        os.sleep(1) -- Let cows bob around so a different one is in front next time
     end
     turtle.turnRight()
     turtle.turnRight() -- Spit 180
     for i = 1, 32 do -- Try to feed 32 wheat to the other cows
         turtle.place()
-        os.sleep(1)
     end
         
     print("Sleeping for 5 mins until cows can breed again")
