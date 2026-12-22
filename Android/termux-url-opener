@@ -9,7 +9,7 @@ echo "3) Download 360p YouTube video"
 echo "4) Download 720p YouTube video"
 echo "5) Download 1080p YouTube video"
 echo "6) Download video from any site"
-echo "7) Download video from any site as $(date +%Y-%m-%d--%H-%M-%S).mp4"
+echo "7) Download video from any site as $(date +%Y-%m-%d--%H-%M-%S).mp4 (H.264/AAC)"
 echo "8) Upload image to catbox.moe"
 read n
 
@@ -26,10 +26,16 @@ elif [ "$n" == '5' ]; then
 elif [ "$n" == '6' ]; then
   yt-dlp -o "$dir/%(title)s.%(ext)s" "$url"
 elif [ "$n" == '7' ]; then
+  out="$dir/$(date +'%Y-%m-%d--%H-%M-%S').mp4"
   yt-dlp -o "$dir/tmpvid.%(ext)s" "$url" && \
-  tmpfile=$(ls $dir/tmpvid.* 2>/dev/null | head -1) && \
-  ffmpeg -i "$tmpfile" "$dir/$(date +'%Y-%m-%d--%H-%M-%S').mp4" && \
-  rm -f "$tmpfile"
+  tmpfile=$(ls "$dir"/tmpvid.* 2>/dev/null | head -1) && \
+  ffmpeg -y -i "$tmpfile" \
+    -c:v libx264 -preset fast -crf 24 \
+    -pix_fmt yuv420p -profile:v high -level 4.1 \
+    -c:a aac -b:a 256k -ac 2 \
+    -movflags +faststart \
+    "$out" && \
+  rm -f "$dir"/tmpvid.*
 elif [ "$n" == '8' ]; then
   link=$(curl -s -F reqtype=fileupload -F fileToUpload=@"$url" https://catbox.moe/user/api.php)
   echo "$link"
