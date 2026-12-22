@@ -30,9 +30,9 @@ elif [ "$n" == '7' ]; then
   yt-dlp -o "$dir/tmpvid.%(ext)s" "$url" && \
   tmpfile=$(ls "$dir"/tmpvid.* 2>/dev/null | head -1) && \
   ffmpeg -y -i "$tmpfile" \
-    -c:v libx264 -preset fast -crf 20 \
+    -c:v libx264 -preset fast -crf 24 \
     -pix_fmt yuv420p -profile:v high -level 4.1 \
-    -c:a aac -b:a 192k -ac 2 \
+    -c:a aac -b:a 256k -ac 2 \
     -movflags +faststart \
     "$out" && \
   rm -f "$dir"/tmpvid.*
